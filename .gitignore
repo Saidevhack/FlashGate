@@ -1,0 +1,46 @@
+# Agent rules & local AI config (keep docs/ tracked)
+AGENTS.md
+.agent/
+.gemini/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Maven / Java
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+
+# Logs
+logs/
+*.log
+
+# IDEs & editors
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Frontend (for future steps)
+node_modules/
+dist/
+build/
+.next/
+
