@@ -3,6 +3,7 @@ import { DashboardPage } from '../adapters/in/ui/DashboardPage'
 import { LoginPage } from '../adapters/in/ui/LoginPage'
 import { ProtectedRoute } from '../adapters/in/ui/ProtectedRoute'
 import { SignupPage } from '../adapters/in/ui/SignupPage'
+import { WaitingRoomPage } from '../adapters/in/ui/WaitingRoomPage'
 
 export const ROUTES = {
   LOGIN: '/auth/login',
@@ -11,6 +12,16 @@ export const ROUTES = {
 } as const
 
 export function renderRoute(path: string, onNavigate: (next: string) => void): ReactNode {
+  const queueMatch = path.match(/^\/events\/(\d+)\/queue$/)
+  if (queueMatch) {
+    const eventId = Number(queueMatch[1])
+    return (
+      <ProtectedRoute onNavigate={onNavigate}>
+        <WaitingRoomPage eventId={eventId} onNavigate={onNavigate} />
+      </ProtectedRoute>
+    )
+  }
+
   switch (path) {
     case ROUTES.SIGNUP:
       return <SignupPage onNavigate={onNavigate} />

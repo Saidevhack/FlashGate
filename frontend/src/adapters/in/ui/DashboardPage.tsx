@@ -107,6 +107,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
 
                 <button
                   type="button"
+                  onClick={() => onNavigate(`/events/${event.id}/queue`)}
                   className="w-full h-[42px] rounded-[6px] bg-inverse px-[18px] text-sm font-semibold text-inverse-text cursor-pointer"
                 >
                   Book seats
