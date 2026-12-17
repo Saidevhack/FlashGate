@@ -2,6 +2,7 @@ package com.flashgate.application.service;
 
 import com.flashgate.application.port.in.EventUseCase.EventLayoutResult;
 import com.flashgate.application.port.out.EventRepositoryPort;
+import com.flashgate.application.port.out.LayoutCachePort;
 import com.flashgate.application.port.out.VenueSeatRepositoryPort;
 import com.flashgate.domain.event.Event;
 import com.flashgate.domain.event.EventStatus;
@@ -67,7 +68,18 @@ class EventServiceTest {
             }
         };
 
-        eventService = new EventService(eventRepo, seatRepo);
+        LayoutCachePort cache = new LayoutCachePort() {
+            @Override
+            public Optional<EventLayoutResult> getLayout(Long eventId) {
+                return Optional.empty();
+            }
+
+            @Override
+            public void putLayout(Long eventId, EventLayoutResult layout) {
+            }
+        };
+
+        eventService = new EventService(eventRepo, seatRepo, cache);
     }
 
     @Test

@@ -1,16 +1,14 @@
 import { useEffect, useState } from 'react'
 import { ROUTES, renderRoute } from './config/routes'
 
-const VALID_PATHS = new Set<string>(Object.values(ROUTES))
-
 export function App() {
   const [path, setPath] = useState(() => {
     const current = window.location.pathname
-    if (VALID_PATHS.has(current)) {
-      return current
+    if (current === '/') {
+      window.history.replaceState(null, '', ROUTES.LOGIN)
+      return ROUTES.LOGIN
     }
-    window.history.replaceState(null, '', ROUTES.LOGIN)
-    return ROUTES.LOGIN
+    return current
   })
 
   useEffect(() => {

@@ -48,10 +48,14 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
   return (
     <div className="min-h-screen bg-canvas">
       <header className="h-[56px] bg-inverse text-inverse-text border-b border-secondary/30 px-4 sm:px-6 flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
+        <button
+          type="button"
+          onClick={() => onNavigate('/dashboard')}
+          className="flex items-center gap-2.5 cursor-pointer"
+        >
           <img src="/flashgate-icon.png" alt="FlashGate" className="h-7 w-7" />
           <span className="text-base font-bold tracking-[-0.02em]">FlashGate</span>
-        </div>
+        </button>
 
         <div className="flex items-center gap-4 text-sm">
           <span className="text-border-strong hidden sm:inline">{user?.name}</span>

@@ -2,6 +2,7 @@ package com.flashgate.application.service;
 
 import com.flashgate.application.port.in.EventUseCase;
 import com.flashgate.application.port.out.EventRepositoryPort;
+import com.flashgate.application.port.out.LayoutCachePort;
 import com.flashgate.application.port.out.VenueSeatRepositoryPort;
 import com.flashgate.domain.event.Event;
 import com.flashgate.domain.event.VenueSeat;
@@ -17,13 +18,16 @@ public class EventService implements EventUseCase {
 
     private final EventRepositoryPort eventRepository;
     private final VenueSeatRepositoryPort venueSeatRepository;
+    private final LayoutCachePort layoutCachePort;
 
     public EventService(
             EventRepositoryPort eventRepository,
-            VenueSeatRepositoryPort venueSeatRepository
+            VenueSeatRepositoryPort venueSeatRepository,
+            LayoutCachePort layoutCachePort
     ) {
         this.eventRepository = eventRepository;
         this.venueSeatRepository = venueSeatRepository;
+        this.layoutCachePort = layoutCachePort;
     }
 
     @Override
@@ -33,10 +37,14 @@ public class EventService implements EventUseCase {
 
     @Override
     public EventLayoutResult getEventLayout(Long eventId) {
-        Event event = eventRepository.findById(eventId)
-                .orElseThrow(() -> new NoSuchElementException("Event not found: " + eventId));
-        List<VenueSeat> seats = venueSeatRepository.findByEventId(eventId);
-        return new EventLayoutResult(event, seats);
+        return layoutCachePort.getLayout(eventId)
+                .orElseGet(() -> {
+                    Event event = eventRepository.findById(eventId)
+                            .orElseThrow(() -> new NoSuchElementException("Event not found: " + eventId));
+                    List<VenueSeat> seats = venueSeatRepository.findByEventId(eventId);
+                    EventLayoutResult result = new EventLayoutResult(event, seats);
+                    layoutCachePort.putLayout(eventId, result);
+                    return result;
+                });
     }
 }
-
