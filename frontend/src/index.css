@@ -1,1 +1,60 @@
 @import "tailwindcss";
+
+@theme {
+  /* Backgrounds & Surfaces */
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+  --color-subtle: #f1f5f9;
+  --color-inverse: #0f172a;
+
+  /* Borders */
+  --color-border-default: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+  --color-border-focus: #0284c7;
+
+  /* Text */
+  --color-primary: #0f172a;
+  --color-secondary: #475569;
+  --color-muted: #64748b;
+  --color-inverse-text: #ffffff;
+
+  /* Brand & Urgency */
+  --color-brand-primary: #0284c7;
+  --color-brand-primary-hover: #0369a1;
+  --color-brand-flash: #d97706;
+  --color-brand-flash-bg: #fef3c7;
+
+  /* Seat Map States */
+  --color-seat-available-bg: #ecfdf5;
+  --color-seat-available-border: #10b981;
+  --color-seat-available-text: #065f46;
+  --color-seat-selected-bg: #0284c7;
+  --color-seat-selected-border: #0369a1;
+  --color-seat-selected-text: #ffffff;
+  --color-seat-held-bg: #fef3c7;
+  --color-seat-held-border: #f59e0b;
+  --color-seat-held-text: #92400e;
+  --color-seat-booked-bg: #e2e8f0;
+  --color-seat-booked-border: #cbd5e1;
+  --color-seat-booked-text: #94a3b8;
+
+  /* Semantic Status */
+  --color-status-error-bg: #fef2f2;
+  --color-status-error-border: #ef4444;
+  --color-status-error-text: #b91c1c;
+
+  /* Typography */
+  --font-sans:
+    "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-canvas);
+  color: var(--color-primary);
+}
