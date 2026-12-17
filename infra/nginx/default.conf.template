@@ -1,0 +1,51 @@
+limit_req_zone $binary_remote_addr zone=auth_limit:10m rate=5r/s;
+limit_req_zone $binary_remote_addr zone=api_limit:10m rate=30r/s;
+limit_req_status 429;
+
+upstream backend_upstream {
+    server ${BACKEND_UPSTREAM};
+}
+
+server {
+    listen 80;
+    server_name ${NGINX_SERVER_NAME};
+
+    # Block browser requests from unapproved origins at the edge
+    if ($http_origin !~* "^($|http://localhost:5173)$") {
+        return 403;
+    }
+
+    location = /health {
+        proxy_pass http://backend_upstream;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+
+    location /auth/ {
+        limit_req zone=auth_limit burst=10 nodelay;
+        proxy_pass http://backend_upstream;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+
+    location /api/v1/ {
+        set $auth_check "";
+        if ($request_method != OPTIONS) {
+            set $auth_check "check";
+        }
+        if ($http_authorization = "") {
+            set $auth_check "${auth_check}_missing";
+        }
+        if ($auth_check = "check_missing") {
+            return 401;
+        }
+        limit_req zone=api_limit burst=50 nodelay;
+        proxy_pass http://backend_upstream;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+}
+

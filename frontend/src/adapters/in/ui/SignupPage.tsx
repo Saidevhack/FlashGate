@@ -22,7 +22,7 @@ export function SignupPage({ onNavigate }: SignupPageProps) {
     try {
       const res = await authApi.signup(name, email, password)
       setAuth(res.token, res.user)
-      onNavigate('/auth/login')
+      onNavigate('/dashboard')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Signup failed')
     } finally {
