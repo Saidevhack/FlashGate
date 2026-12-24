@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { CheckoutPage } from '../adapters/in/ui/CheckoutPage'
 import { DashboardPage } from '../adapters/in/ui/DashboardPage'
 import { LoginPage } from '../adapters/in/ui/LoginPage'
 import { ProtectedRoute } from '../adapters/in/ui/ProtectedRoute'
@@ -13,6 +14,16 @@ export const ROUTES = {
 } as const
 
 export function renderRoute(path: string, onNavigate: (next: string) => void): ReactNode {
+  const checkoutMatch = path.match(/^\/checkout\/([^/]+)$/)
+  if (checkoutMatch) {
+    const holdId = checkoutMatch[1]
+    return (
+      <ProtectedRoute onNavigate={onNavigate}>
+        <CheckoutPage holdId={holdId} onNavigate={onNavigate} />
+      </ProtectedRoute>
+    )
+  }
+
   const seatsMatch = path.match(/^\/events\/(\d+)\/seats$/)
   if (seatsMatch) {
     const eventId = Number(seatsMatch[1])

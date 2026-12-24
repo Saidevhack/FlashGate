@@ -18,9 +18,9 @@ public class RedisLayoutCacheAdapter implements LayoutCachePort {
     private final StringRedisTemplate redisTemplate;
     private final ObjectMapper objectMapper;
 
-    public RedisLayoutCacheAdapter(StringRedisTemplate redisTemplate, ObjectMapper objectMapper) {
+    public RedisLayoutCacheAdapter(StringRedisTemplate redisTemplate) {
         this.redisTemplate = redisTemplate;
-        this.objectMapper = objectMapper;
+        this.objectMapper = new ObjectMapper().findAndRegisterModules();
     }
 
     private static String key(Long eventId) {

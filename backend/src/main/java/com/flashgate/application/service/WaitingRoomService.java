@@ -1,6 +1,7 @@
 package com.flashgate.application.service;
 
 import com.flashgate.application.port.in.WaitingRoomUseCase;
+import com.flashgate.application.port.out.PendingHoldPort;
 import com.flashgate.application.port.out.WaitingRoomPort;
 import com.flashgate.domain.queue.QueueStatus;
 import com.flashgate.domain.queue.QueueStatus.State;
@@ -14,21 +15,29 @@ import java.util.Optional;
 public class WaitingRoomService implements WaitingRoomUseCase {
 
     private final WaitingRoomPort waitingRoomPort;
+    private final PendingHoldPort pendingHoldPort;
     private final long activeTtlMs;
     private final int admissionBatchSize;
 
     public WaitingRoomService(
             WaitingRoomPort waitingRoomPort,
+            PendingHoldPort pendingHoldPort,
             long activeTtlMs,
             int admissionBatchSize
     ) {
         this.waitingRoomPort = waitingRoomPort;
+        this.pendingHoldPort = pendingHoldPort;
         this.activeTtlMs = activeTtlMs;
         this.admissionBatchSize = admissionBatchSize;
     }
 
     @Override
     public QueueStatus checkOrJoinQueue(Long eventId, Long userId) {
+        Optional<String> activeHoldId = pendingHoldPort.findActiveHoldId(eventId, userId);
+        if (activeHoldId.isPresent()) {
+            return new QueueStatus(State.PENDING_CHECKOUT, null, null, activeHoldId.get());
+        }
+
         long now = System.currentTimeMillis();
 
         Optional<Long> activeExpiry = waitingRoomPort.getActiveExpiry(eventId, userId);

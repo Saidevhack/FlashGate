@@ -11,7 +11,9 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
-import java.time.OffsetDateTime;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,36 +37,41 @@ public class ShowSeeder implements ApplicationRunner {
     @Override
     @Transactional
     public void run(ApplicationArguments args) {
+        ZoneId ist = ZoneId.of("Asia/Kolkata");
+        LocalDate today = LocalDate.now(ist);
+        LocalDate tomorrow = today.plusDays(1);
+        LocalDate dayAfter = today.plusDays(2);
+        LocalDate yesterday = today.minusDays(1);
         List<SeedShow> shows = List.of(
                 new SeedShow(
                         "Deccan Storm — Telugu (IMAX 2D)",
                         "AMB Cinemas: Gachibowli — Screen 1",
-                        OffsetDateTime.parse("2026-12-17T18:30:00+05:30").toInstant(),
-                        "DECCAN_STORM_2026-12-17_1830",
+                        tomorrow.atTime(LocalTime.of(18, 30)).atZone(ist).toInstant(),
+                        "DECCAN_STORM_" + tomorrow + "_1830",
                         500,
                         EventStatus.ON_SALE
                 ),
                 new SeedShow(
                         "Deccan Storm — Hindi (4DX)",
                         "PVR ICON: Lower Parel — Audi 3",
-                        OffsetDateTime.parse("2026-12-17T21:45:00+05:30").toInstant(),
-                        "DECCAN_STORM_2026-12-17_2145",
+                        tomorrow.atTime(LocalTime.of(21, 45)).atZone(ist).toInstant(),
+                        "DECCAN_STORM_" + tomorrow + "_2145",
                         400,
                         EventStatus.ON_SALE
                 ),
                 new SeedShow(
                         "Madras Drift — Tamil (Dolby Atmos)",
                         "SPI Sathyam Cinemas: Royapettah — Main",
-                        OffsetDateTime.parse("2026-12-18T19:00:00+05:30").toInstant(),
-                        "MADRAS_DRIFT_2026-12-18_1900",
+                        dayAfter.atTime(LocalTime.of(19, 0)).atZone(ist).toInstant(),
+                        "MADRAS_DRIFT_" + dayAfter + "_1900",
                         450,
                         EventStatus.ON_SALE
                 ),
                 new SeedShow(
                         "Monsoon Tales — Malayalam (2D)",
                         "INOX: Lido Mall — Screen 2",
-                        OffsetDateTime.parse("2026-12-16T17:15:00+05:30").toInstant(),
-                        "MONSOON_TALES_2026-12-16_1715",
+                        yesterday.atTime(LocalTime.of(17, 15)).atZone(ist).toInstant(),
+                        "MONSOON_TALES_" + yesterday + "_1715",
                         200,
                         EventStatus.CLOSED
                 )

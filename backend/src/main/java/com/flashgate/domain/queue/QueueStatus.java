@@ -6,11 +6,17 @@ package com.flashgate.domain.queue;
 public record QueueStatus(
         State state,
         Long position,
-        Long expiresAtEpochMs
+        Long expiresAtEpochMs,
+        String holdId
 ) {
+    public QueueStatus(State state, Long position, Long expiresAtEpochMs) {
+        this(state, position, expiresAtEpochMs, null);
+    }
+
     public enum State {
         WAITING,
-        ADMITTED
+        ADMITTED,
+        PENDING_CHECKOUT
     }
 }
 
