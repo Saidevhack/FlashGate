@@ -7,6 +7,7 @@ import com.flashgate.domain.event.EventStatus;
 import com.flashgate.domain.event.VenueSeat;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,6 +22,7 @@ import java.util.List;
  * Idempotent startup seeder for release-day cinema shows and 150-seat venue layouts.
  */
 @Component
+@ConditionalOnProperty(name = "app.seed.enabled", havingValue = "true", matchIfMissing = true)
 public class ShowSeeder implements ApplicationRunner {
 
     private final EventRepositoryPort eventRepository;
